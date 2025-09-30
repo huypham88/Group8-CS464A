@@ -1,0 +1,57 @@
+﻿<Window x:Class="QuanLyVeMayBay.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:QuanLyVeMayBay"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="550" Width="800">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220"/>
+            <!-- Menu trái -->
+            <ColumnDefinition Width="*"/>
+            <!-- Nội dung -->
+        </Grid.ColumnDefinitions>
+
+        <!-- MENU BÊN TRÁI -->
+        <DockPanel Grid.Column="0" Background="#2C3E50">
+
+            <!-- Danh sách module -->
+            <StackPanel DockPanel.Dock="Top">
+                <TextBlock Text="✈ Quản lý vé máy bay" 
+                           Foreground="White" FontSize="18" FontWeight="Bold" 
+                           Margin="10" TextAlignment="Center"/>
+
+                <Button Content="Khách hàng" Name="BtnKhachHang" Click="BtnKhachHang_Click"
+                        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Chuyến bay" Name="BtnChuyenBay" Click="BtnChuyenBay_Click"
+                        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Vé máy bay" Name="BtnVeMayBay" Click="BtnVeMayBay_Click"
+                        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Hóa đơn" Name="BtnHoaDon" Click="BtnHoaDon_Click"
+                        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Người dùng" Name="BtnNguoiDung" Click="BtnNguoiDung_Click"
+                        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Thống kê" Name="BtnThongKe" Click="btnThongKe_Click"
+        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Cài đặt" Name="BtnCaiDat" Click="BtnCaiDat_Click"
+        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+                <Button Content="Thông tin" Name="BtnThongTin" Click="BtnThongTin_Click"
+        Margin="5" Height="40" Foreground="White" Background="#34495E" BorderBrush="Transparent"/>
+
+            </StackPanel>
+
+            <!-- Nút đăng xuất luôn ở dưới cùng -->
+            <Button Content="Đăng xuất" DockPanel.Dock="Bottom"
+                    Click="BtnDangXuat_Click"
+                    Margin="5" Height="40"
+                    Foreground="White" Background="#E74C3C" BorderBrush="Transparent"/>
+        </DockPanel>
+
+        <!-- KHU VỰC NỘI DUNG -->
+        <Border Grid.Column="1" Background="White" CornerRadius="5" Padding="10" Margin="5">
+            <ContentControl x:Name="MainContent"/>
+        </Border>
+    </Grid>
+</Window>

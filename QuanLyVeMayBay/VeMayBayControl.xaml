@@ -1,0 +1,59 @@
+﻿<UserControl x:Class="QuanLyVeMayBay.VeMayBayControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:QuanLyVeMayBay"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Form nhập -->
+        <StackPanel Orientation="Vertical" Margin="0,0,0,10">
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Chuyến bay:" Width="100"/>
+                <ComboBox x:Name="cbChuyenBay" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Khách hàng:" Width="100"/>
+                <ComboBox x:Name="cbKhachHang" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Số ghế:" Width="100"/>
+                <TextBox x:Name="txtSoGhe" Width="200"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" Margin="0,5">
+                <Label Content="Giá vé:" Width="100"/>
+                <TextBox x:Name="txtGiaVe" Width="200"/>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- DataGrid -->
+        <DataGrid x:Name="dgVeMayBay"
+                  Grid.Row="1"
+                  AutoGenerateColumns="False"
+                  IsReadOnly="True"
+                  Margin="0,10,0,10">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                <DataGridTextColumn Header="Mã chuyến bay" Binding="{Binding MaChuyenBay}" Width="150"/>
+                <DataGridTextColumn Header="Khách hàng" Binding="{Binding KhachHang}" Width="150"/>
+                <DataGridTextColumn Header="Số ghế" Binding="{Binding SoGhe}" Width="100"/>
+                <DataGridTextColumn Header="Giá vé" Binding="{Binding GiaVe}" Width="100"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Buttons -->
+        <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10">
+            <Button x:Name="btnThem" Content="Thêm" Width="80" Margin="5" Click="BtnThem_Click"/>
+            <Button x:Name="btnSua" Content="Sửa" Width="80" Margin="5" Click="BtnSua_Click"/>
+            <Button x:Name="btnXoa" Content="Xóa" Width="80" Margin="5" Click="BtnXoa_Click"/>
+            <Button x:Name="btnLamMoi" Content="Làm mới" Width="80" Margin="5" Click="BtnLamMoi_Click"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
